@@ -1,0 +1,18 @@
+/*
+ * Minimal global styles.
+ *
+ * MUI's CssBaseline handles browser normalization. These rules only make the
+ * document fill the viewport so page-level layouts can use `flex: 1`.
+ * Emotion styles are placed in an `@layer mui`, so these unlayered rules keep
+ * normal CSS precedence.
+ */
+
+html,
+body {
+  min-height: 100%;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+}

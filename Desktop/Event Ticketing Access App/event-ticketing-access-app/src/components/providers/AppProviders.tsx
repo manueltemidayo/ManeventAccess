@@ -1,0 +1,18 @@
+"use client";
+
+import type { ReactNode } from "react";
+import { AppDateProvider } from "./AppDateProvider";
+import { AppThemeProvider } from "./AppThemeProvider";
+
+type AppProvidersProps = {
+  children: ReactNode;
+};
+
+/** Composes all app-wide client providers in one clear place. */
+export function AppProviders({ children }: AppProvidersProps) {
+  return (
+    <AppThemeProvider>
+      <AppDateProvider>{children}</AppDateProvider>
+    </AppThemeProvider>
+  );
+}
