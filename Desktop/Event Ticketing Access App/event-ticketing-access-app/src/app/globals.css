@@ -1,11 +1,16 @@
 /*
  * Minimal global styles.
  *
- * MUI's CssBaseline handles browser normalization. These rules only make the
- * document fill the viewport so page-level layouts can use `flex: 1`.
- * Emotion styles are placed in an `@layer mui`, so these unlayered rules keep
- * normal CSS precedence.
+ * MUI's CssBaseline handles browser normalization. These rules set the shared
+ * sans-serif font stack and make the document fill the viewport so page-level layouts can
+ * use `flex: 1`. Emotion styles are placed in an `@layer mui`, so these
+ * unlayered rules keep normal CSS precedence.
  */
+
+html {
+  --font-sans: Arial, Helvetica, "Segoe UI", Roboto, sans-serif;
+  font-family: var(--font-sans);
+}
 
 html,
 body {
@@ -15,4 +20,15 @@ body {
 body {
   display: flex;
   flex-direction: column;
+  background-color: #f5f7fa;
+  font-family: var(--font-sans);
+}
+
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background-color: rgba(53, 217, 207, 0.28);
+  color: #142d4b;
 }

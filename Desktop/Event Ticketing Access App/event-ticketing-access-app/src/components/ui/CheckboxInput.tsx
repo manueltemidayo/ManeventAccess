@@ -5,12 +5,13 @@ import Checkbox, { type CheckboxProps } from "@mui/material/Checkbox";
 import FormControl from "@mui/material/FormControl";
 import FormControlLabel from "@mui/material/FormControlLabel";
 import FormHelperText from "@mui/material/FormHelperText";
+import type { ReactNode } from "react";
 
 export type CheckboxInputProps = Omit<
   CheckboxProps,
   "checked" | "onChange" | "slotProps"
 > & {
-  label: string;
+  label: ReactNode;
   checked?: boolean;
   onChange?: (checked: boolean) => void;
   helperText?: string;

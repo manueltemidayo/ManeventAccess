@@ -5,8 +5,9 @@
  * branding changes do not need to be repeated across multiple files.
  */
 export const appConfig = {
-  name: "Access & Attendance Platform",
-  shortName: "Access Platform",
+  name: "Gateway",
+  shortName: "Gateway",
+  descriptor: "ENTERPRISE ACCESS & TICKETING",
   description:
-    "Multi-tenant event ticketing, access control, and attendance management for organizers, schools, churches, and recreation centres.",
+    "Unified ticketing, registration, attendance, and access management for events, education, churches, and recreation organizations.",
 } as const;

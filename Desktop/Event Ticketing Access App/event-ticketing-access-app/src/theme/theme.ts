@@ -3,14 +3,15 @@ import {
   brandColors,
   breakpointValues,
   elevation,
+  fontFamilies,
   fontWeights,
   radius,
   spacingUnit,
 } from "./tokens";
 
 /**
- * MUI expects exactly 25 shadow entries (index 0 through 24).
- * We map its elevation levels to three reusable brand shadows.
+ MUI expects exactly 25 shadow entries (index 0 through 24).
+ We map its elevation levels to three reusable brand shadows.
  */
 const shadows = [
   "none",
@@ -22,8 +23,7 @@ const shadows = [
 /**
  * The single centralized MUI theme.
  *
- * We do not override typography.fontFamily, so MUI keeps its Roboto-tuned
- * letter-spacing. The Roboto font itself is loaded in the root layout.
+ * Every text style uses the same sans-serif stack from the design tokens.
  */
 export const theme = createTheme({
   spacing: spacingUnit,
@@ -62,34 +62,41 @@ export const theme = createTheme({
     borderRadius: radius.md,
   },
   typography: {
+    fontFamily: fontFamilies.sans,
     h1: {
+      fontFamily: fontFamilies.sans,
       fontSize: "2.5rem",
       fontWeight: fontWeights.bold,
       lineHeight: 1.2,
       letterSpacing: "-0.02em",
     },
     h2: {
+      fontFamily: fontFamilies.sans,
       fontSize: "2rem",
       fontWeight: fontWeights.bold,
       lineHeight: 1.25,
       letterSpacing: "-0.015em",
     },
     h3: {
+      fontFamily: fontFamilies.sans,
       fontSize: "1.5rem",
       fontWeight: fontWeights.bold,
       lineHeight: 1.3,
     },
     h4: {
+      fontFamily: fontFamilies.sans,
       fontSize: "1.25rem",
       fontWeight: fontWeights.semibold,
       lineHeight: 1.35,
     },
     h5: {
+      fontFamily: fontFamilies.sans,
       fontSize: "1.125rem",
       fontWeight: fontWeights.semibold,
       lineHeight: 1.4,
     },
     h6: {
+      fontFamily: fontFamilies.sans,
       fontSize: "1rem",
       fontWeight: fontWeights.semibold,
       lineHeight: 1.45,
@@ -159,7 +166,7 @@ export const theme = createTheme({
       styleOverrides: {
         root: {
           borderRadius: radius.sm,
-          backgroundColor: brandColors.paper,
+          backgroundColor: brandColors.inputBackground,
         },
         notchedOutline: {
           borderColor: brandColors.border,

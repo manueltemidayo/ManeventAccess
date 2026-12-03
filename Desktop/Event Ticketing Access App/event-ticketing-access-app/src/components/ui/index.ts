@@ -4,6 +4,11 @@ export { AppIconButton, type AppIconButtonProps } from "./IconButton";
 
 export { TextInput, type TextInputProps } from "./TextInput";
 export { PasswordInput, type PasswordInputProps } from "./PasswordInput";
+export { FormField, type FormFieldProps } from "./FormField";
+export {
+  ImageUploadField,
+  type ImageUploadFieldProps,
+} from "./ImageUploadField";
 export { SearchInput, type SearchInputProps } from "./SearchInput";
 export { SelectInput, type SelectInputProps } from "./SelectInput";
 export { CheckboxInput, type CheckboxInputProps } from "./CheckboxInput";

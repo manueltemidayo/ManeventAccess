@@ -1,6 +1,8 @@
 "use client";
 
 import type { ReactNode } from "react";
+import { AuthProvider } from "@/context/AuthContext";
+import { OnboardingProvider } from "@/context/OnboardingContext";
 import { AppDateProvider } from "./AppDateProvider";
 import { AppThemeProvider } from "./AppThemeProvider";
 
@@ -12,7 +14,11 @@ type AppProvidersProps = {
 export function AppProviders({ children }: AppProvidersProps) {
   return (
     <AppThemeProvider>
-      <AppDateProvider>{children}</AppDateProvider>
+      <AppDateProvider>
+        <AuthProvider>
+          <OnboardingProvider>{children}</OnboardingProvider>
+        </AuthProvider>
+      </AppDateProvider>
     </AppThemeProvider>
   );
 }

@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  /** `/` now renders the platform welcome screen; no request-level redirect. */
   experimental: {
     agentFeedback: true,
   },

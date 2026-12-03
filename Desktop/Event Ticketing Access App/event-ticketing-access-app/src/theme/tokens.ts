@@ -16,9 +16,17 @@ export const radius = {
 } as const;
 
 export const elevation = {
-  low: "0 1px 2px rgba(15, 23, 42, 0.06)",
-  medium: "0 4px 14px rgba(15, 23, 42, 0.10)",
-  high: "0 14px 34px rgba(15, 23, 42, 0.16)",
+  low: "0 1px 2px rgba(20, 45, 75, 0.06)",
+  medium: "0 6px 18px rgba(20, 45, 75, 0.10)",
+  high: "0 18px 42px rgba(20, 45, 75, 0.16)",
+} as const;
+
+/**
+ * One sans-serif stack for the whole app. It uses fonts already installed on
+ * common devices, so no web font download is needed.
+ */
+export const fontFamilies = {
+  sans: 'Arial, Helvetica, "Segoe UI", Roboto, sans-serif',
 } as const;
 
 export const fontWeights = {
@@ -37,18 +45,21 @@ export const breakpointValues = {
 } as const;
 
 export const brandColors = {
-  primary: "#4F46E5",
-  primaryDark: "#3730A3",
-  primarySoft: "#EEF2FF",
-  secondary: "#0F766E",
-  secondarySoft: "#ECFDF5",
-  success: "#15803D",
+  primary: "#007568",
+  primaryDark: "#00594F",
+  primarySoft: "#E7F5F2",
+  secondary: "#35D9CF",
+  secondarySoft: "#E9FCFA",
+  navy: "#142D4B",
+  aqua: "#35D9CF",
+  success: "#15966A",
   warning: "#B45309",
-  error: "#B91C1C",
-  info: "#1D4ED8",
-  pageBackground: "#F8FAFC",
+  error: "#DC5252",
+  info: "#2563EB",
+  pageBackground: "#F5F7FA",
   paper: "#FFFFFF",
-  border: "#E2E8F0",
-  textPrimary: "#0F172A",
-  textSecondary: "#475569",
+  inputBackground: "#F1F3F6",
+  border: "#E5EAF0",
+  textPrimary: "#142D4B",
+  textSecondary: "#64748B",
 } as const;

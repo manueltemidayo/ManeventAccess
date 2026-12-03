@@ -1,21 +1,34 @@
 # Project structure
 
 Phase 1 established the foundation. Phase 2 adds the centralized design system,
-reusable UI components, and a temporary showcase route. Business features remain
-out of scope.
+reusable UI components, and a temporary showcase route. Phase 3 adds the shared
+dashboard route group, layout shell, and navigation structure. Business features
+remain out of scope.
 
 ```text
 event-ticketing-access-app/
 ├── docs/
+│   ├── DASHBOARD_LAYOUT.md        # Phase 3 layout breakdown and test guide
 │   ├── DESIGN_SYSTEM.md           # Tokens, component usage, accessibility notes
 │   └── PROJECT_STRUCTURE.md       # This file
 ├── public/                        # Static assets served from the site root
 ├── src/
 │   ├── app/                       # App Router routes (Server Components by default)
+│   │   ├── (dashboard)/           # Route group: shared dashboard layout
+│   │   │   ├── layout.tsx         # Dashboard shell for grouped routes
+│   │   │   └── dashboard/
+│   │   │       ├── page.tsx       # Temporary overview at /dashboard
+│   │   │       ├── events/page.tsx      # Navigation-only placeholders
+│   │   │       ├── tickets/page.tsx
+│   │   │       ├── attendance/page.tsx
+│   │   │       ├── people/page.tsx
+│   │   │       ├── staff/page.tsx
+│   │   │       ├── reports/page.tsx
+│   │   │       └── settings/page.tsx
 │   │   ├── favicon.ico
 │   │   ├── globals.css            # Minimal global CSS
 │   │   ├── layout.tsx             # Root layout, metadata, font, providers
-│   │   ├── page.tsx               # Temporary home page
+│   │   ├── page.tsx               # Fallback root link (redirect is in next.config.ts)
 │   │   └── showcase/
 │   │       └── page.tsx           # Temporary component showcase route
 │   ├── components/
@@ -56,6 +69,18 @@ event-ticketing-access-app/
 │   │   └── app-config.ts
 │   ├── data/                      # Clearly labelled mock data (empty for now)
 │   ├── features/
+│   │   ├── dashboard/             # Shared dashboard shell and navigation config
+│   │   │   ├── components/
+│   │   │   │   ├── DashboardBreadcrumbs.tsx
+│   │   │   │   ├── DashboardContent.tsx
+│   │   │   │   ├── DashboardHeader.tsx
+│   │   │   │   ├── DashboardModulePlaceholder.tsx
+│   │   │   │   ├── DashboardNavigation.tsx
+│   │   │   │   ├── DashboardShell.tsx
+│   │   │   │   ├── DashboardSidebar.tsx
+│   │   │   │   └── ProfileMenu.tsx
+│   │   │   └── config/
+│   │   │       └── navigation.ts  # Menu data + future tenant/permission filters
 │   │   └── design-system/         # Temporary showcase composition
 │   │       ├── ComponentShowcase.tsx
 │   │       ├── ShowcaseSection.tsx
@@ -87,6 +112,13 @@ contains a `page.tsx` or `route.ts` file. Keeping the router inside `src/`
 prevents accidental overlap with a root-level `app/` directory; Next.js ignores
 `src/app/` if a root `app/` folder exists.
 
+The `(dashboard)` folder is a route group. The parentheses organize routes and
+provide a shared layout without appearing in the URL, so
+`src/app/(dashboard)/dashboard/page.tsx` is served at `/dashboard`. A redirect
+in `next.config.ts` sends `/` to `/dashboard` before rendering, so the project
+URL always opens the latest dashboard shell. `src/app/page.tsx` is only a
+fallback link if that redirect is ever removed.
+
 Pages and layouts are Server Components by default. `src/app/showcase/page.tsx`
 and `ComponentShowcase.tsx` are Server Components. The interactive showcase
 sections and wrappers that use state, handlers, refs, or MUI context are Client
@@ -97,6 +129,14 @@ Components. The provider files are also Client Components because MUI's
 current date when the picker initializes; with Cache Components enabled, that
 client subtree must stream behind a boundary so the route can produce a static
 shell.
+
+The dashboard layout is a Server Component that renders `DashboardShell`. The
+shell, sidebar, navigation list, header, breadcrumbs, and profile menu are
+Client Components because they use state, event handlers, or browser/router
+hooks. The overview page, module placeholders, `DashboardContent`, and
+`DashboardModulePlaceholder` remain Server Components. Navigation links use
+`next/link`, so moving between dashboard routes does not trigger a full
+application reload. See `docs/DASHBOARD_LAYOUT.md` for the Phase 3 breakdown.
 
 ## Import alias
 
@@ -124,6 +164,6 @@ keeps import paths stable if internal files are reorganized.
 
 ## Mock data
 
-There are no persisted mock records in `src/data/`. The showcase defines small,
-static arrays locally and labels them as demo data on the page. No backend
-service, database, or personal data is used in either phase.
+There are no persisted mock records in `src/data/`. The showcase and dashboard
+overview define small, static values locally and label them as demo data on the
+page. No backend service, database, or personal data is used in any phase.
